@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f0e6" />
+  <title>Roberto & Maritza | Invitación</title>
+  <meta name="description" content="Invitación digital a la boda de Roberto y Maritza" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f8f3ea;
+      --paper:#fffdf8;
+      --cream:#efe5d4;
+      --sage:#7e8e78;
+      --sage-deep:#55624f;
+      --gold:#b99659;
+      --gold-soft:#dcc59a;
+      --ink:#38392f;
+      --muted:#6f7268;
+      --shadow:0 18px 50px rgba(34, 38, 31, .10);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Montserrat", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(220,197,154,.13), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(126,142,120,.10), transparent 28%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    body.locked{overflow:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .display{font-family:"Great Vibes", cursive}
+    .serif{font-family:"Cormorant Garamond", serif}
+
+    .eyebrow{
+      text-transform:uppercase;
+      letter-spacing:.28em;
+      font-size:.72rem;
+      color:var(--sage-deep);
+      font-weight:600;
+    }
+
+    .divider{
+      width:72px;height:1px;margin:22px auto;
+      background:linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 25px;border-radius:999px;border:1px solid rgba(85,98,79,.4);
+      background:rgba(255,253,248,.84);backdrop-filter:blur(5px);
+      color:var(--sage-deep);text-transform:uppercase;letter-spacing:.15em;
+      font-size:.68rem;font-weight:500;transition:.25s ease;cursor:pointer;
+      box-shadow:0 8px 26px rgba(0,0,0,.06);
+    }
+    .btn:hover{background:var(--sage-deep);color:white;transform:translateY(-1px)}
+    .btn.gold{border-color:rgba(185,150,89,.42)}
+    .btn.group{margin:8px}
+
+    /* OPEN SCREEN */
+    #opening{
+      position:fixed;inset:0;z-index:999;display:grid;place-items:center;
+      background:
+        linear-gradient(rgba(25,28,23,.50), rgba(25,28,23,.58)),
+        url("assets/roberto-maritza.jpg") center 30%/cover no-repeat;
+      padding:22px;transition:opacity .9s ease, visibility .9s ease;
+    }
+    #opening.opened{opacity:0;visibility:hidden;pointer-events:none}
+    .opening-card{
+      width:min(94vw,430px);padding:28px;border-radius:28px;position:relative;
+      background:rgba(255,251,244,.87);backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);text-align:center;border:1px solid rgba(185,150,89,.26);
+      overflow:hidden;
+    }
+    .opening-card::before{
+      content:"";position:absolute;inset:16px;
+      border:1px solid rgba(185,150,89,.35);border-radius:18px;pointer-events:none;
+    }
+    .arch{
+      width:min(100%,250px);height:320px;margin:0 auto 20px;border-radius:140px 140px 0 0;
+      overflow:hidden;position:relative;border:1px solid rgba(185,150,89,.35);
+      background:url("assets/roberto-maritza.jpg") center 30%/cover no-repeat;
+      box-shadow:inset 0 -60px 80px rgba(22,22,22,.18);
+    }
+    .arch::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(to top, rgba(33,36,30,.40), rgba(33,36,30,.03) 52%);
+    }
+    .opening-content{position:relative;z-index:1}
+    .opening-small{margin-top:4px;color:var(--muted);font-size:.92rem}
+    .opening-title{
+      margin-top:16px;color:var(--sage-deep);
+      font-family:"Cormorant Garamond", serif;font-size:3rem;line-height:.88;font-weight:600;
+    }
+    .opening-script{
+      font-family:"Great Vibes", cursive;color:var(--gold);font-size:2.45rem;line-height:1;
+      margin-top:10px;
+    }
+    .guest-box{
+      margin:18px auto 14px;min-height:48px;padding:12px 16px;border-radius:18px;
+      background:rgba(248,243,234,.8);max-width:280px;border:1px solid rgba(126,142,120,.18);
+    }
+    .guest-box strong{
+      display:block;font-family:"Cormorant Garamond", serif;font-size:1.55rem;color:var(--sage-deep);font-weight:600;
+    }
+    .guest-box span{
+      display:block;margin-top:4px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    }
+
+    /* floating music */
+    #musicToggle{
+      position:fixed;right:16px;bottom:16px;z-index:40;width:50px;height:50px;border-radius:50%;
+      border:1px solid rgba(85,98,79,.22);background:rgba(255,255,255,.9);
+      display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.10);
+      color:var(--sage-deep);font-size:1rem;
+    }
+
+    /* hero */
+    .hero{
+      position:relative;min-height:100svh;display:grid;place-items:end center;padding:92px 20px 56px;
+      background:
+        linear-gradient(to top, rgba(24,27,23,.70) 0%, rgba(24,27,23,.20) 55%, rgba(24,27,23,.06) 100%),
+        url("assets/roberto-maritza.jpg") center 30%/cover no-repeat;
+      color:white;text-align:center;
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;
+      background:
+        radial-gradient(circle at top center, rgba(255,255,255,.16), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,.06), transparent 18%);
+      pointer-events:none;
+    }
+    .hero-inner{position:relative;z-index:2;width:min(100%,720px)}
+    .names-script{
+      font-family:"Great Vibes", cursive;font-size:clamp(3.8rem, 13vw, 6.5rem);line-height:.92;color:#fff9f0;
+      text-shadow:0 8px 30px rgba(0,0,0,.24);
+    }
+    .and{
+      display:block;margin:-6px 0 -6px;color:var(--gold-soft);font-size:3rem;font-family:"Cormorant Garamond", serif;
+    }
+    .hero-date{
+      margin-top:22px;letter-spacing:.28em;font-size:.80rem;text-transform:uppercase
+    }
+    .hero-quote{
+      margin:18px auto 0;max-width:440px;font-family:"Cormorant Garamond", serif;font-size:1.35rem;line-height:1.55;color:rgba(255,255,255,.92)
+    }
+    .scroll-down{
+      margin-top:26px;font-size:1.4rem;animation:float 1.8s infinite ease-in-out
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+    main section{padding:90px 20px;position:relative}
+    .section-inner{width:min(100%, 820px);margin:0 auto;text-align:center}
+    .soft-card{
+      background:rgba(255,253,248,.65);
+      border:1px solid rgba(185,150,89,.18);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:34px 22px;
+    }
+
+    .title{
+      font-family:"Cormorant Garamond", serif;font-size:clamp(2.5rem, 8vw, 4.1rem);
+      line-height:1;font-weight:600;color:var(--sage-deep);
+    }
+    .subtitle{
+      max-width:620px;margin:0 auto;
+      font-family:"Cormorant Garamond", serif;font-size:1.4rem;line-height:1.65;color:#4b4e45;
+    }
+
+    /* Countdown */
+    .countdown{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px
+    }
+    .count-item{
+      padding:20px 8px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,.76), rgba(249,245,237,.90));
+      border:1px solid rgba(126,142,120,.16)
+    }
+    .count-item strong{
+      display:block;font-family:"Cormorant Garamond", serif;font-size:2.8rem;line-height:1;color:var(--sage-deep);font-weight:600
+    }
+    .count-item span{
+      display:block;margin-top:8px;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)
+    }
+
+    /* events */
+    .event-grid{
+      display:grid;grid-template-columns:1fr;gap:18px;margin-top:34px
+    }
+    .event-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(248,243,234,.88));
+      border:1px solid rgba(185,150,89,.22);
+      border-radius:24px;padding:28px 22px;box-shadow:var(--shadow)
+    }
+    .event-card .icon{font-size:1.5rem;color:var(--gold)}
+    .event-card h3{
+      margin-top:12px;font-family:"Cormorant Garamond", serif;font-size:2.1rem;font-weight:600;color:var(--sage-deep)
+    }
+    .event-card p{margin-top:10px;line-height:1.8}
+    .event-note{margin-top:10px;font-size:.86rem;color:var(--muted)}
+
+    /* photos */
+    .photos-grid{
+      display:grid;grid-template-columns:1fr;gap:18px;margin-top:34px
+    }
+    .photo-card{
+      background:white;border-radius:24px;padding:12px;box-shadow:var(--shadow);border:1px solid rgba(185,150,89,.18)
+    }
+    .photo-card img{
+      width:100%;height:100%;min-height:330px;max-height:700px;object-fit:cover;border-radius:18px
+    }
+    .photo-card.ring img{object-position:center}
+
+    /* timeline */
+    .timeline{
+      max-width:520px;margin:38px auto 0;text-align:left;position:relative;padding-left:12px
+    }
+    .timeline::before{
+      content:"";position:absolute;left:94px;top:4px;bottom:4px;width:1px;background:linear-gradient(to bottom, transparent, var(--gold), transparent)
+    }
+    .timeline-row{
+      display:grid;grid-template-columns:72px 1fr;gap:34px;align-items:center;padding:18px 0;position:relative
+    }
+    .timeline-row::before{
+      content:"";position:absolute;left:89px;width:10px;height:10px;border-radius:50%;background:var(--gold);
+      box-shadow:0 0 0 5px var(--bg)
+    }
+    .time{
+      text-align:right;font-family:"Cormorant Garamond", serif;font-size:1.3rem;color:var(--sage-deep);font-weight:600
+    }
+    .activity strong{
+      display:block;font-family:"Cormorant Garamond", serif;font-size:1.55rem;color:var(--sage-deep);font-weight:600
+    }
+    .activity span{display:block;margin-top:4px;line-height:1.65}
+
+    /* dress */
+    .dress-word{
+      font-family:"Great Vibes", cursive;font-size:3.6rem;color:var(--gold);margin-top:18px
+    }
+
+    /* map/gifts/rsvp */
+    .double-grid{
+      display:grid;grid-template-columns:1fr;gap:18px;margin-top:36px
+    }
+    .info-box{
+      border-radius:24px;background:rgba(255,255,255,.76);padding:28px 22px;border:1px solid rgba(185,150,89,.18);box-shadow:var(--shadow)
+    }
+    .info-box h3{
+      font-family:"Cormorant Garamond", serif;font-size:2rem;color:var(--sage-deep);font-weight:600
+    }
+    .info-box p{margin-top:10px;line-height:1.8}
+    .small-note{font-size:.82rem;color:var(--muted)}
+
+    .rsvp-card{
+      margin-top:34px;background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(248,243,234,.96));
+      border-radius:28px;padding:30px 20px;border:1px solid rgba(185,150,89,.2);box-shadow:var(--shadow)
+    }
+    .guest-name{
+      font-family:"Cormorant Garamond", serif;font-size:2rem;font-weight:600;color:var(--sage-deep)
+    }
+    .guest-meta{
+      margin-top:8px;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:var(--muted)
+    }
+    .rsvp-buttons{margin-top:20px}
+    .rsvp-help{margin-top:18px;font-size:.86rem;color:var(--muted);line-height:1.7}
+
+    /* closing */
+    .closing{
+      min-height:88svh;display:grid;place-items:center;padding:80px 20px;
+      background:
+        linear-gradient(rgba(29,32,27,.58), rgba(29,32,27,.63)),
+        url("assets/anillo.jpg") center/cover no-repeat;
+      color:white;text-align:center
+    }
+    .closing .title{color:white}
+    .closing .subtitle{color:rgba(255,255,255,.9)}
+    .closing-names{
+      margin-top:24px;font-family:"Great Vibes", cursive;font-size:4rem;color:#fff2d7
+    }
+    footer{
+      text-align:center;padding:30px 20px 90px;color:var(--muted);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase
+    }
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .85s ease, transform .85s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media (min-width: 640px){
+      .countdown{grid-template-columns:repeat(4,1fr)}
+    }
+    @media (min-width: 760px){
+      .event-grid{grid-template-columns:repeat(2,1fr)}
+      .double-grid{grid-template-columns:repeat(2,1fr)}
+      .photos-grid{grid-template-columns:1.15fr .85fr}
+      .photo-card:first-child{grid-row:span 2}
+      .photo-card:first-child img{min-height:690px}
+      .photo-card:last-child img{min-height:330px}
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <div id="opening" aria-label="Pantalla de apertura de invitación">
+    <div class="opening-card">
+      <div class="arch" aria-hidden="true"></div>
+      <div class="opening-content">
+        <p class="eyebrow">Nuestra boda</p>
+        <div class="opening-script">Roberto & Maritza</div>
+        <h1 class="opening-title">27 de septiembre<br>de 2026</h1>
+        <div class="divider"></div>
+
+        <div class="guest-box">
+          <strong id="openingGuest">Invitado especial</strong>
+          <span id="openingPasses">Nos encantará contar contigo</span>
+        </div>
+
+        <p class="opening-small">Toca para descubrir nuestra invitación</p>
+        <div style="margin-top:18px">
+          <button class="btn gold" id="openInvitation">Abrir invitación</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="musicToggle" aria-label="Activar o pausar música" title="Música">♫</button>
+  <audio id="music" loop preload="none">
+    <source src="musica/sara-perche-ti-amo.mp3" type="audio/mpeg">
+  </audio>
+
+  <header class="hero">
+    <div class="hero-inner reveal">
+      <p class="eyebrow" style="color:rgba(255,255,255,.94)">Con amor</p>
+      <div class="divider"></div>
+      <div class="names-script">Roberto</div>
+      <span class="and">&</span>
+      <div class="names-script">Maritza</div>
+      <p class="hero-date">27 · septiembre · 2026 · 3:45 p. m.</p>
+      <p class="hero-quote">“Hay historias que merecen celebrarse para siempre.”</p>
+      <div class="scroll-down">⌄</div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-inner soft-card reveal">
+        <p class="eyebrow">Una invitación especial</p>
+        <div class="divider"></div>
+        <h2 class="title">¡Nos casamos!</h2>
+        <div class="divider"></div>
+        <p class="subtitle">
+          Con inmensa alegría queremos compartir contigo uno de los días más importantes de nuestra vida.
+          Tu presencia hará esta celebración aún más especial.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner reveal">
+        <p class="eyebrow">Cuenta regresiva</p>
+        <div class="divider"></div>
+        <h2 class="title">Falta muy poco</h2>
+        <div class="countdown" aria-label="Cuenta regresiva">
+          <div class="count-item"><strong id="days">00</strong><span>Días</span></div>
+          <div class="count-item"><strong id="hours">00</strong><span>Horas</span></div>
+          <div class="count-item"><strong id="minutes">00</strong><span>Minutos</span></div>
+          <div class="count-item"><strong id="seconds">00</strong><span>Segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner reveal">
+        <p class="eyebrow">El gran día</p>
+        <div class="divider"></div>
+        <h2 class="title">Ceremonia & recepción</h2>
+
+        <div class="event-grid">
+          <article class="event-card">
+            <div class="icon">✦</div>
+            <h3>Ceremonia</h3>
+            <p><strong>Domingo 27 de septiembre de 2026</strong></p>
+            <p><strong>3:45 p. m.</strong></p>
+            <p>Eventos Alux</p>
+            <p class="event-note">Acompáñanos a dar inicio a esta nueva etapa.</p>
+            <div style="margin-top:16px">
+              <a class="btn" href="https://maps.app.goo.gl/VLAPz5TR4HDc663n9" target="_blank" rel="noopener">Ver ubicación</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="icon">♡</div>
+            <h3>Recepción</h3>
+            <p><strong>Al finalizar la ceremonia</strong></p>
+            <p>Eventos Alux</p>
+            <p class="event-note">Celebremos juntos con una noche llena de amor y alegría.</p>
+            <div style="margin-top:16px">
+              <a class="btn" href="https://maps.app.goo.gl/VLAPz5TR4HDc663n9" target="_blank" rel="noopener">Ver ubicación</a>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:22px">
+          <a class="btn gold" href="boda-roberto-y-maritza.ics" download>Agregar al calendario</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner reveal">
+        <p class="eyebrow">Nuestra historia</p>
+        <div class="divider"></div>
+        <h2 class="title">Un sí para siempre</h2>
+
+        <div class="photos-grid">
+          <div class="photo-card"><img src="assets/roberto-maritza.jpg" alt="Roberto y Maritza"></div>
+          <div class="photo-card ring"><img src="assets/anillo.jpg" alt="Anillo de compromiso"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner reveal">
+        <p class="eyebrow">Programa</p>
+        <div class="divider"></div>
+        <h2 class="title">Itinerario</h2>
+
+        <div class="timeline">
+          <div class="timeline-row">
+            <div class="time">3:45</div>
+            <div class="activity">
+              <strong>Ceremonia</strong>
+              <span>El momento en el que diremos “sí, acepto”.</span>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="time">Luego</div>
+            <div class="activity">
+              <strong>Brindis y recepción</strong>
+              <span>Compartamos la alegría de este día.</span>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="time">Después</div>
+            <div class="activity">
+              <strong>Cena y celebración</strong>
+              <span>Una noche para disfrutar, celebrar y recordar.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner reveal">
+        <p class="eyebrow">Detalles</p>
+        <div class="divider"></div>
+        <h2 class="title">Información importante</h2>
+
+        <div class="double-grid">
+          <div class="info-box">
+            <h3>Dress code</h3>
+            <div class="dress-word">Formal</div>
+            <p>Queremos compartir contigo una celebración elegante y muy especial.</p>
+          </div>
+
+          <div class="info-box">
+            <h3>Regalos</h3>
+            <p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, contaremos con lista de regalos o puedes llevar un sobre con un obsequio.</p>
+            <p class="small-note">Gracias por acompañarnos en este día tan importante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner reveal">
+        <p class="eyebrow">Ubicación y confirmación</p>
+        <div class="divider"></div>
+        <h2 class="title">¿Nos acompañas?</h2>
+        <p class="subtitle">Nos encantaría contar contigo en este día tan especial.</p>
+
+        <div class="double-grid">
+          <div class="info-box">
+            <h3>Eventos Alux</h3>
+            <p>Ceremonia y recepción en la misma ubicación.</p>
+            <div style="margin-top:16px">
+              <a class="btn group" href="https://maps.app.goo.gl/VLAPz5TR4HDc663n9" target="_blank" rel="noopener">Abrir mapa</a>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <h3>Confirmación</h3>
+            <p>Puedes confirmar tu asistencia directamente por WhatsApp.</p>
+            <p class="small-note">Número: +502 5690 6262</p>
+          </div>
+        </div>
+
+        <div class="rsvp-card">
+          <div class="guest-name" id="rsvpGuest">Invitado especial</div>
+          <div class="guest-meta" id="rsvpPasses">Nos encantará contar contigo</div>
+
+          <div class="rsvp-buttons">
+            <a class="btn group" id="btnYes" target="_blank" rel="noopener">Sí, asistiré</a>
+            <a class="btn group" id="btnNo" target="_blank" rel="noopener">No podré asistir</a>
+          </div>
+
+          <p class="rsvp-help">
+            Si este enlace es personalizado, el nombre del invitado y la cantidad de pases aparecerán automáticamente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="section-inner reveal">
+        <p class="eyebrow" style="color:rgba(255,255,255,.92)">Con cariño</p>
+        <div class="divider"></div>
+        <h2 class="title">Gracias por ser parte de nuestra historia</h2>
+        <p class="subtitle">Esperamos compartir contigo una noche inolvidable llena de amor, alegría y bendiciones.</p>
+        <div class="closing-names">Roberto & Maritza</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Roberto & Maritza · 27 de septiembre de 2026
+  </footer>
+
+<script>
+  const qs = new URLSearchParams(window.location.search);
+  const guest = (qs.get("invitado") || "").trim();
+  const passes = (qs.get("pases") || "").trim();
+
+  const openingGuest = document.getElementById("openingGuest");
+  const openingPasses = document.getElementById("openingPasses");
+  const rsvpGuest = document.getElementById("rsvpGuest");
+  const rsvpPasses = document.getElementById("rsvpPasses");
+
+  const defaultGuestText = "Invitado especial";
+  const defaultPassesText = "Nos encantará contar contigo";
+
+  const guestName = guest || defaultGuestText;
+  openingGuest.textContent = guestName;
+  rsvpGuest.textContent = guestName;
+
+  let passText = defaultPassesText;
+  if (passes) {
+    const n = Number(passes);
+    passText = Number.isFinite(n)
+      ? `Hemos reservado ${n} ${n === 1 ? "lugar" : "lugares"} para esta invitación`
+      : `Pases asignados: ${passes}`;
+  }
+  openingPasses.textContent = passText;
+  rsvpPasses.textContent = passText;
+
+  const phone = "50256906262";
+  const yesMsg = `Hola Roberto y Maritza, soy ${guestName}. Confirmo mi asistencia a su boda del 27 de septiembre de 2026. ${passText}.`;
+  const noMsg = `Hola Roberto y Maritza, soy ${guestName}. Lamentablemente no podré asistir a su boda del 27 de septiembre de 2026. Muchas gracias por la invitación.`;
+
+  document.getElementById("btnYes").href = `https://wa.me/${phone}?text=${encodeURIComponent(yesMsg)}`;
+  document.getElementById("btnNo").href = `https://wa.me/${phone}?text=${encodeURIComponent(noMsg)}`;
+
+  // Countdown (Guatemala UTC-6)
+  const weddingTime = new Date("2026-09-27T15:45:00-06:00").getTime();
+  function updateCountdown() {
+    const distance = weddingTime - Date.now();
+
+    if (distance <= 0) {
+      ["days","hours","minutes","seconds"].forEach(id => document.getElementById(id).textContent = "00");
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Music
+  const music = document.getElementById("music");
+  const musicToggle = document.getElementById("musicToggle");
+  async function playMusic() {
+    try {
+      await music.play();
+      musicToggle.textContent = "❚❚";
+      musicToggle.title = "Pausar música";
+    } catch (e) {
+      musicToggle.textContent = "♫";
+      musicToggle.title = "Activar música";
+    }
+  }
+
+  document.getElementById("openInvitation").addEventListener("click", async () => {
+    document.getElementById("opening").classList.add("opened");
+    document.body.classList.remove("locked");
+    await playMusic();
+  });
+
+  musicToggle.addEventListener("click", async () => {
+    if (music.paused) {
+      await playMusic();
+    } else {
+      music.pause();
+      musicToggle.textContent = "♫";
+      musicToggle.title = "Activar música";
+    }
+  });
+
+  // Reveal animation
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
